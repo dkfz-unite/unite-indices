@@ -3,7 +3,6 @@ using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
 using Unite.Indices.Entities;
-using Unite.Indices.Search.Engine.Queries;
 using Unite.Indices.Search.Engine2.Criteria;
 using Unite.Indices.Search.Engine2.Criteria.Properties;
 using Unite.Indices.Search.Engine2.Fields;

@@ -1,3 +1,4 @@
+using Unite.Indices.Search.Engine2;
 using Unite.Indices.Search.Engine2.Fields;
 using Unite.Indices.Search.Engine2.References;
 using DonorIndex = Unite.Indices.Entities.Donors.DonorIndex;

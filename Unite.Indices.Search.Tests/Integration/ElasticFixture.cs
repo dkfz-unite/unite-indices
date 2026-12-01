@@ -6,8 +6,8 @@ using Unite.Indices.Context.Configuration.Options;
 using Unite.Indices.Search.Configuration.Extensions;
 using Unite.Indices.Search.Engine;
 using Unite.Indices.Search.Engine.Queries;
+using Unite.Indices.Search.Engine2;
 using Unite.Indices.Search.Engine2.Access;
-using Unite.Indices.Search.Engine2.Fields;
 
 namespace Unite.Indices.Search.Tests.Integration;
 

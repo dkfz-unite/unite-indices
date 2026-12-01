@@ -1,6 +1,5 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Unite.Indices.Search.Engine2.Fields;
 
 namespace Unite.Indices.Search.Engine2.Criteria;
 

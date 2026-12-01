@@ -35,7 +35,7 @@ public class ResultsTests
     public async Task Results_are_sorted_as_in_the_old_services(string document, params string[] orders)
     {
         var indices = new FakeIndices();
-        var type = Engine2.Fields.SearchDocuments.Find(document).Type;
+        var type = Engine2.SearchDocuments.Find(document).Type;
         var service = Activator.CreateInstance(typeof(Engine2.SearchService<>).MakeGenericType(type), [indices.Services]);
         var search = service.GetType().GetMethod("Search");
 

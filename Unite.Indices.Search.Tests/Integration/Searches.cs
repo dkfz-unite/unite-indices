@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Globalization;
+using Unite.Indices.Search.Engine2;
 using Unite.Indices.Search.Engine2.Access;
-using Unite.Indices.Search.Engine2.Fields;
 using Unite.Indices.Search.Tests.Support;
 
 namespace Unite.Indices.Search.Tests.Integration;

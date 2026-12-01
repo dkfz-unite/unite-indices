@@ -2,7 +2,7 @@ using System.Reflection;
 using Unite.Indices.Entities;
 using Unite.Indices.Search.Engine2.Criteria;
 
-namespace Unite.Indices.Search.Engine2.Fields;
+namespace Unite.Indices.Search.Engine2;
 
 /// <summary>
 /// Searchable document types, found by <see cref="SearchableDocumentAttribute"/> in the index models assembly.

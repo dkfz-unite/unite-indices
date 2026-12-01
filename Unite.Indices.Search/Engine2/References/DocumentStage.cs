@@ -4,7 +4,6 @@ using Unite.Indices.Search.Engine;
 using Unite.Indices.Search.Engine.Queries;
 using Unite.Indices.Search.Engine2.Converters;
 using Unite.Indices.Search.Engine2.Criteria;
-using Unite.Indices.Search.Engine2.Fields;
 
 namespace Unite.Indices.Search.Engine2.References;
 

@@ -1,6 +1,5 @@
 using Unite.Indices.Search.Engine2;
 using Unite.Indices.Search.Engine2.Criteria;
-using Unite.Indices.Search.Engine2.Fields;
 using Unite.Indices.Search.Tests.Support;
 
 namespace Unite.Indices.Search.Tests;

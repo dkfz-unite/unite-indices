@@ -1,4 +1,3 @@
-using Unite.Indices.Search.Engine2.Fields;
 
 namespace Unite.Indices.Search.Engine2.References;
 
