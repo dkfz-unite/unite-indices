@@ -114,8 +114,8 @@ Context uses NEST 7.17.5 (Elasticsearch 7.17), the last NEST version.
 
 Moving to Elasticsearch 8 would mean a new client and rewriting the query layer;
 whether UNITE needs Elasticsearch at all, or could work with SQL only, is also
-untested. Both are future options without a decision (owner, 2026-10-09; Jira
-epic "Switch to newest Elasticsearch"). Stay on NEST 7.17 and do not start a
+untested. Both are future options without a decision (owner, 2026-10-09; epic
+"Switch to newest Elasticsearch", dkfz-unite/unite-tracking#27). Stay on NEST 7.17 and do not start a
 migration or replacement without the owner's agreement.
 
 ### CI
@@ -124,5 +124,5 @@ migration or replacement without the owner's agreement.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).
