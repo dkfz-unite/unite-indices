@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Unite.Indices.Context/Unite.Indices.Context.csproj" />
+  <Project Path="Unite.Indices.Search/Unite.Indices.Search.csproj" />
+  <Project Path="Unite.Indices/Unite.Indices.csproj" />
+  <Properties Name="MonoDevelopProperties">
+    <Property Name="description" Value="Unite index models and services package." />
+    <Property Name="version" Value="1.0.0" />
+  </Properties>
+</Solution>
