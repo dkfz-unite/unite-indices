@@ -5,7 +5,7 @@ public class ProteinNavIndex
     /// <summary>
     /// Protein id.
     /// </summary>
-    [EntityKey]
+    [NodeKey]
     [Searchable]
     public int Id { get; set; }
 }

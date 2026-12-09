@@ -14,7 +14,7 @@ namespace Unite.Indices.Search.Tests;
 /// <summary>
 /// Registries built from the index markup: documents, fields, entities, trees and keys.
 /// </summary>
-public class RegistryTests
+public class DocumentRegistryTests
 {
     [Fact]
     public void All_searchable_documents_are_found()

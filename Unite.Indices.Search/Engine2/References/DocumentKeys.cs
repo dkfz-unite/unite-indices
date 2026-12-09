@@ -70,7 +70,7 @@ public sealed class DocumentKey<TDocument, TKey>(SearchEntity entity, bool isIde
 
 /// <summary>
 /// Entity keys of documents of type <typeparamref name="TDocument"/>, by entity type.
-/// Built from <see cref="EntityKeyAttribute"/> (identity) and <see cref="ReferencesAttribute"/> (references, also nested below
+/// Built from <see cref="NodeKeyAttribute"/> (identity) and <see cref="ReferencesAttribute"/> (references, also nested below
 /// navigation properties marked with <see cref="SearchableAttribute"/>).
 /// </summary>
 public static class DocumentKeys<TDocument> where TDocument : class
@@ -106,9 +106,9 @@ public static class DocumentKeys<TDocument> where TDocument : class
     {
         foreach (var property in type.GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(property => property.GetIndexParameters().Length == 0))
         {
-            var navigation = Navigation.Access(access, property);
+            var navigation = TypeNavigation.Access(access, property);
             var name = prefix == null ? GetName(property) : $"{prefix}.{GetName(property)}";
-            var isCollection = inCollection || Navigation.GetElementType(property.PropertyType) != null;
+            var isCollection = inCollection || TypeNavigation.GetCollectionElementType(property.PropertyType) != null;
             var attribute = property.GetCustomAttribute<ReferencesAttribute>(true);
 
             if (attribute != null)
@@ -126,7 +126,7 @@ public static class DocumentKeys<TDocument> where TDocument : class
                 if (!keys.TryAdd(entity.Document.Type, CreateKey(entity, false, isCollection, $"{name}.{GetName(key)}", Expression.Property(navigation, key), parameter)))
                     throw new InvalidOperationException($"{typeof(TDocument).Name} refers to {entity.Document.Type.Name} more than once ({name}).");
             }
-            else if (property.IsDefined(typeof(SearchableAttribute), true) && !Navigation.IsValue(navigation.Type) && path.Add(navigation.Type))
+            else if (property.IsDefined(typeof(SearchableAttribute), true) && !TypeNavigation.IsValue(navigation.Type) && path.Add(navigation.Type))
             {
                 Collect(keys, parameter, navigation, navigation.Type, name, isCollection, path);
                 path.Remove(navigation.Type);

@@ -5,7 +5,7 @@ public class GeneNavIndex
     /// <summary>
     /// Gene id.
     /// </summary>
-    [EntityKey]
+    [NodeKey]
     [Searchable]
     public int Id { get; set; }
 }

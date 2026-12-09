@@ -100,10 +100,10 @@ public static class SearchFields<TDocument> where TDocument : class
             var segment = attribute.Name ?? JsonNamingPolicy.CamelCase.ConvertName(property.Name);
             var name = prefix == null ? segment : $"{prefix}.{segment}";
 
-            var expression = Navigation.Access(access, property);
+            var expression = TypeNavigation.Access(access, property);
             var valueType = expression.Type;
 
-            if (Navigation.IsValue(valueType))
+            if (TypeNavigation.IsValue(valueType))
             {
                 var field = CreateField(name, Expression.Lambda(expression, parameter));
 

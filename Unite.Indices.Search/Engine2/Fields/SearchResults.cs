@@ -64,7 +64,7 @@ public static class SearchResults<TDocument> where TDocument : class
                 .FirstOrDefault(property => JsonNamingPolicy.CamelCase.ConvertName(property.Name) == segment)
                 ?? throw new InvalidOperationException($"Sort order '{path}' of {typeof(TDocument).Name}: '{segment}' does not exist on {access.Type.Name}.");
 
-            access = Navigation.Access(access, property);
+            access = TypeNavigation.Access(access, property);
         }
 
         return Expression.Lambda(access, parameter);

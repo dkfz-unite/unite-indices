@@ -5,7 +5,7 @@ public class DonorNavIndex
     /// <summary>
     /// Donor id.
     /// </summary>
-    [EntityKey]
+    [NodeKey]
     [Searchable]
     public int Id { get; set; }
 

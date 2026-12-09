@@ -1,11 +1,10 @@
 using System.Reflection;
 using Unite.Indices.Entities;
-using Unite.Indices.Search.Engine2.Fields;
 
 namespace Unite.Indices.Search.Engine2.References;
 
 /// <summary>
-/// Searchable entities: searchable documents with a key property (<see cref="EntityKeyAttribute"/>).
+/// Searchable entities: searchable documents with a key property (<see cref="NodeKeyAttribute"/>).
 /// Their hierarchies are derived from references: a single-object reference to another entity points to the parent,
 /// entities without a parent are roots (e.g. donors -> specimens, genes -> proteins).
 /// </summary>
@@ -32,23 +31,32 @@ public static class SearchEntities
 
         var entities = new Dictionary<Type, SearchEntity>();
 
-        foreach (var type in keys.Keys)
+        foreach (var entityDescription in keys)
         {
-            var path = GetPath(type, parents);
+            var entityType = entityDescription.Key;
+            var (entityDocument, entityKey) = entityDescription.Value;
+            var parentType = parents[entityType];
 
-            entities.Add(type, new SearchEntity(keys[type].Document, keys[type].Key, path.Count, keys[path[^1]].Document, parents[type]));
+            var path = GetPath(entityType, parents);
+            var parentDocument = parentType == null ? null : SearchDocuments.Get(parentType);
+            var rootType = path.Last();
+            var rootDocument = SearchDocuments.Get(rootType);
+
+            var searchEntity = new SearchEntity(entityDocument, entityKey, path.Count, rootDocument, parentDocument);
+
+            entities.Add(entityType, searchEntity);
         }
 
         return entities;
     }
 
     /// <summary>
-    /// Property marked with <see cref="EntityKeyAttribute"/>, or null if the type has none.
+    /// Property marked with <see cref="NodeKeyAttribute"/>, or null if the type has none.
     /// </summary>
     internal static PropertyInfo FindKey(Type type)
     {
         var keys = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(property => property.IsDefined(typeof(EntityKeyAttribute), true))
+            .Where(property => property.IsDefined(typeof(NodeKeyAttribute), true))
             .ToList();
 
         if (keys.Count > 1)
@@ -66,7 +74,7 @@ public static class SearchEntities
             .Select(property => (Property: property, Attribute: property.GetCustomAttribute<ReferencesAttribute>(true)))
             .Where(entry => entry.Attribute != null)
             .Where(entry => entityTypes.Contains(entry.Attribute.Entity) && entry.Attribute.Entity != type)
-            .Where(entry => Navigation.GetElementType(entry.Property.PropertyType) == null)
+            .Where(entry => TypeNavigation.GetCollectionElementType(entry.Property.PropertyType) == null)
             .ToList();
 
         if (parents.Count > 1)
@@ -98,7 +106,7 @@ public static class SearchEntities
 /// <summary>
 /// Searchable entity with its key property, level in its hierarchy (1 for the root, higher is finer) and the root of the hierarchy.
 /// </summary>
-public sealed class SearchEntity(SearchDocument document, PropertyInfo key, int level, SearchDocument root, Type parent)
+public sealed class SearchEntity(SearchDocument document, PropertyInfo key, int level, SearchDocument root, SearchDocument parent)
 {
     public SearchDocument Document { get; } = document;
     public PropertyInfo Key { get; } = key;
@@ -106,7 +114,7 @@ public sealed class SearchEntity(SearchDocument document, PropertyInfo key, int 
     public SearchDocument Root { get; } = root;
 
     /// <summary>
-    /// Document type of the parent entity, null for a root.
+    /// Document of the parent entity, null for a root.
     /// </summary>
-    public Type Parent { get; } = parent;
+    public SearchDocument Parent { get; } = parent;
 }

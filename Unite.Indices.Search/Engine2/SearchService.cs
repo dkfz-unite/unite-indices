@@ -29,7 +29,7 @@ public record SearchStage(IDocumentStage Stage, bool IsExclusion, DocumentKey Jo
 /// <summary>
 /// Searches documents of type <typeparamref name="T"/> with criteria on any searchable documents.
 /// Criteria of other documents are applied through the entities (donors, specimens, genes, proteins) they share with the target,
-/// derived from <see cref="Unite.Indices.Entities.EntityKeyAttribute"/> and <see cref="Unite.Indices.Entities.ReferencesAttribute"/>.
+/// derived from <see cref="NodeKeyAttribute"/> and <see cref="Unite.Indices.Entities.ReferencesAttribute"/>.
 /// </summary>
 /// <remarks>
 /// Each document has include and exclude criteria (<see cref="DocumentCriteria{TDocument}"/>): entity keys of documents matching the
@@ -387,7 +387,7 @@ public class SearchService<T> where T : class
         for (var index = 0; index < path.Count - 1 && keys.Count > 0; index++)
         {
             var (current, next) = (SearchEntities.All[path[index]], SearchEntities.All[path[index + 1]]);
-            var up = current.Parent == next.Document.Type;
+            var up = current.Parent == next.Document;
             var child = DocumentStages.Get(up ? current.Document.Type : next.Document.Type);
             var fromKey = child.Keys.Single(key => key.Entity == current);
             var toKey = child.Keys.Single(key => key.Entity == next);
@@ -407,7 +407,7 @@ public class SearchService<T> where T : class
         {
             var ancestors = new List<Type>();
 
-            for (var current = entity; current != null; current = SearchEntities.All[current].Parent)
+            for (var current = entity; current != null; current = SearchEntities.All[current].Parent?.Type)
                 ancestors.Add(current);
 
             return ancestors;

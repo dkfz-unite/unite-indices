@@ -6,6 +6,6 @@ namespace Unite.Indices.Entities;
 /// navigation objects referring to an entity are identified by their key property.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property, Inherited = true)]
-public class EntityKeyAttribute : Attribute
+public class NodeKeyAttribute : Attribute
 {
 }
