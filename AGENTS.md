@@ -51,13 +51,12 @@ dotnet build Unite.Indices.sln
 - No `dev` branch: work on `main`. A push to `main` runs
   `.github/workflows/publish-nuget.yml`, which builds, packs all three projects
   and pushes them to the GitHub Packages NuGet source.
-- All three `.csproj` files carry the same `<Version>` (13.10.20 on
-  2026-10-08); bump it in all three. Increase the patch number for each
+- All three `.csproj` files carry the same `<Version>`; bump it in all three. Increase the patch number for each
   package published during development, the minor number when the change is
   released, and the major number for breaking changes; see
   [Developing shared libraries](../unite-meta/docs/deployment-and-development.md#developing-shared-libraries). Consumers pin explicit
-  versions and must be updated separately; see the
-  [package versions per consumer](../unite-meta/docs/repository-map.md#package-versions-per-consumer).
+  versions and must be updated separately; see
+  [Package versions](../unite-meta/docs/repository-map.md#package-versions).
 - To try a change in a consumer before publishing, temporarily enable its
   commented `ProjectReference` to this repository; see
   [Developing shared libraries](../unite-meta/docs/deployment-and-development.md#developing-shared-libraries).
@@ -109,8 +108,8 @@ every change to criteria, filters or stages.
 
 ### Shared libraries
 
-`Unite.Indices.Search` depends on `Unite.Essentials` 1.4.0 (latest 1.6.0);
-Context uses NEST 7.17.5 (Elasticsearch 7.17), the last NEST version.
+`Unite.Indices.Search` depends on `Unite.Essentials`; Context uses NEST, which
+is on its last release (Elasticsearch 7.17).
 
 Moving to Elasticsearch 8 would mean a new client and rewriting the query layer;
 whether UNITE needs Elasticsearch at all, or could work with SQL only, is also
